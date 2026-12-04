@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this software or data, please cite it as below."
+title: "Pure-state quadrature angles: reproducible computations"
+authors:
+  - family-names: Hamam
+    given-names: Habib
+    orcid: "https://orcid.org/0000-0002-5320-1012"
+    affiliation: "Université de Moncton"
+version: 1.0.0
+license: MIT
+repository-code: "https://github.com/hamamh66/pure-state-quadrature-angles"

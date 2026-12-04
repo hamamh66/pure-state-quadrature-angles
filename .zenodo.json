@@ -1,0 +1,8 @@
+{
+  "title": "Pure-state quadrature angles: reproducible computations",
+  "upload_type": "software",
+  "description": "Notebook and stored results reproducing every number, table and figure of the article 'How many quadrature angles does purity need? Invisible operators, visibility theorems and a scaling law for discriminating pure optical modes'.",
+  "creators": [{"name": "Hamam, Habib", "affiliation": "Université de Moncton", "orcid": "0000-0002-5320-1012"}],
+  "license": "MIT",
+  "keywords": ["homodyne tomography", "fractional Fourier transform", "phase retrieval", "pure-state discrimination", "Hermite-Gaussian modes"]
+}
