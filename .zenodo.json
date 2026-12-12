@@ -1,8 +1,21 @@
 {
-  "title": "Pure-state quadrature angles: reproducible computations",
+  "title": "Homodyne discrimination of orthogonal quantum states: code and data",
   "upload_type": "software",
-  "description": "Notebook and stored results reproducing every number, table and figure of the article 'How many quadrature angles does purity need? Invisible operators, visibility theorems and a scaling law for discriminating pure optical modes'.",
-  "creators": [{"name": "Hamam, Habib", "affiliation": "Université de Moncton", "orcid": "0000-0002-5320-1012"}],
+  "description": "Notebook, verification code, stored results, numerical tables and figure scripts for the article 'Homodyne discrimination of orthogonal quantum states: phase settings, optical loss and copy complexity'.",
+  "creators": [
+    {
+      "name": "Hamam, Habib",
+      "affiliation": "Université de Moncton",
+      "orcid": "0000-0002-5320-1012"
+    }
+  ],
   "license": "MIT",
-  "keywords": ["homodyne tomography", "fractional Fourier transform", "phase retrieval", "pure-state discrimination", "Hermite-Gaussian modes"]
+  "keywords": [
+    "homodyne detection",
+    "quantum state discrimination",
+    "continuous-variable quantum information",
+    "optical loss",
+    "phase diffusion",
+    "sample complexity"
+  ]
 }

@@ -1,48 +1,48 @@
-# How many quadrature angles does purity need?
+# Homodyne discrimination of orthogonal quantum states
 
-Reproducible computations for the article *"How many quadrature angles does purity need? Invisible operators, visibility theorems and a scaling law for discriminating pure optical modes"* (H. Hamam).
+Code, data and figure scripts for the article *"Homodyne discrimination of orthogonal quantum states: phase settings, optical loss and copy complexity"* (H. Hamam).
 
 ## Problem
 
-Two orthogonal pure states in the span of the first $D$ Hermite–Gaussian functions are to be discriminated from intensity images recorded at a fixed menu of $K$ fractional Fourier angles, or equivalently from homodyne data at $K$ local-oscillator phases. The question is how the worst-case photon cost scales with $D$ and $K$.
+Two known orthogonal optical states in the first $D$ Fock levels are to be told apart from homodyne outcomes recorded at a menu of $K$ local-oscillator phases fixed in advance. The article asks how many preparations (copies) are needed in the worst case, as a function of $D$, $K$, the optical transmissivity $\eta$ and the phase jitter $\sigma$.
 
 ## Contents
 
-| File | Description |
+| Path | Description |
 |---|---|
-| `Angle_Threshold_Exploration.ipynb` | Notebook reproducing every number, table and figure of the article |
-| `results/e2_results.json` | Hardest pairs found, $D=12$–$72$, $D/K\in\{1.5,2,3,4,6\}$, jittered and golden menus |
-| `results/e5_results.json` | Hardest pairs found, $D=96$–$144$, $D/K\in\{2,3,4\}$ |
-| `results/e6_results.json` | Hardest pairs found for two-grid menus, $D=24$–$144$ |
-| `results/e3_results.json` | Targeted search (projected descent on rank-two operators) |
-| `results/e4_results.json` | Hermite-band energy of the hard pairs |
-| `results/pairs/` | Coefficient vectors of every hard pair found (`.npz`) |
+| `Supplementary/Angle_Threshold_Exploration.ipynb` | Fixed-ratio study: search for hard pairs, scaling fits, band analysis and numerical checks of the theorems |
+| `Supplementary/e2_results.json`, `e5_results.json`, `e6_results.json` | Hardest pairs found for jittered, golden and two-grid menus, $D=12$ to $144$ |
+| `Supplementary/e3_results.json`, `e4_results.json` | Targeted search and Hermite-band energies |
+| `Supplementary/pairs/` | Coefficient vectors of the jittered and golden hard pairs (`.npz`) |
+| `Supplementary/verify.cpp`, `audit.py`, `allocation.csv` | Independent C++ evaluation of the stored pairs, regression and hold-out checks |
+| `Supplementary/design/` | Growing-ratio study up to $D=1024$: phase menus, structured and unrestricted adversaries, detector model with loss, jitter and binning, figure scripts and tables |
+| `Supplementary/framework/framework.swift` | Drawing source of the setup schematic (macOS) |
+| `Figures/` | Vector figures of the article |
+| `verify.sh` | Runs the numerical audit from the project root |
+| `Supplementary/REPRODUCE.md` | Step-by-step reproduction notes, table formats and platform remarks |
 
-## Notebook sections
-
-1. Core routines: Hermite basis, menus, image discrepancies with analytic gradients, exact orthonormality.
-2. Reference checks: gradient test, $K=D$ benchmark, rank $K(2D-K)$ of the measurement map.
-3. General-pair search at fixed ratio $D/K$ (jittered and golden menus).
-4. Targeted search on rank-two operators.
-5. Scaling fits.
-6. Two-grid menus.
-7. Combined fits over 80 configurations and the scaling figure.
-8. Hermite-band energy of the hard pairs.
-9. Numerical checks of the theorems (invisible operators, moment inequality, explicit lower bound).
-
-## Usage
+## Quick start
 
 ```
 pip install -r requirements.txt
-jupyter notebook Angle_Threshold_Exploration.ipynb
+sh verify.sh
+jupyter notebook Supplementary/Angle_Threshold_Exploration.ipynb
 ```
 
-By default the notebook loads the stored results in `results/` and runs in a few minutes. Set `RECOMPUTE = True` in the first code cell to rerun all searches (about 1.5 h on two CPU cores). The output folder can be changed with the environment variable `ANGLE_THRESHOLD_OUT`.
+`verify.sh` needs a C++17 compiler and Python 3. It recompiles the independent evaluator, repeats the fixed-ratio regression and hold-out checks, and tests the design tables, the loss inversion and the detector calculations. It regenerates `allocation.csv` and `design/phase_check.csv` and does not launch the optimization campaign.
+
+The notebook loads the stored results by default and runs in under a minute. Setting `RECOMPUTE = True` in its first code cell reruns all searches under `rerun/` (about 1.5 h on two CPU cores).
+
+Rebuilding the growing-ratio tables from scratch needs CBLAS; the commands are listed in `Supplementary/REPRODUCE.md`.
+
+## Scope of the numerical evidence
+
+The searches return candidate hard pairs and cannot certify global optima. The detector sweep is a numerical model and uses no laboratory data. Stored vectors are available for the jittered and golden searches; the two-grid series is provided as summary values.
 
 ## Citation
 
-See `CITATION.cff`.
+See `CITATION.cff`. The archived release is available from Zenodo.
 
 ## License
 
-MIT License (see `LICENSE`).
+MIT
